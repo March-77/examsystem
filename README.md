@@ -1,21 +1,68 @@
-## 🧠 学习心得：Go 与 React
+# Exam System
 
-### 🚀 Go（Golang）学习心得
+基于 Go 与 React 的题库管理和 AI 出题系统。支持题目增删改查、分类浏览、学习笔记，以及通过兼容 OpenAI API 的模型生成练习题。
 
-Go 是一门简洁、高效、并发友好的编程语言。在学习过程中，我对以下几个方面印象深刻：
+## 功能
 
-- **语法简洁**：相比 Java 或 C++，Go 的语法更加简明易懂，没有冗余的继承结构，让我更专注于业务逻辑本身。
-- **并发模型强大**：Go 使用 goroutine 和 channel 实现轻量级并发，学习 `go func()` 和 `select` 语句时让我初步体会到了高并发系统设计的便利。
-- **标准库丰富**：内置 `net/http` 等包可以快速构建 Web 服务，无需额外依赖第三方框架。
-- **编译部署简单**：通过 `go build` 可直接生成可执行文件，跨平台部署非常方便。
+- 题库分页、筛选与详情查看
+- 新增、编辑和删除题目
+- 选择题与编程题生成
+- 按语言、题型和难度组织内容
+- Markdown 学习笔记展示
+- SQLite 本地数据持久化
 
-------
+## 技术栈
 
-### ⚛️ React 学习心得
+- 后端：Go 1.24、Gin、GORM、SQLite
+- 前端：React 19、TypeScript、Ant Design、Vite
+- AI：DashScope OpenAI 兼容接口
 
-React 是一个用于构建用户界面的声明式框架。以下是我的学习体会：
+## 目录结构
 
-- **组件化思想清晰**：页面被拆分成功能明确的组件，每个组件独立维护自己的状态和 UI，让开发变得模块化、可维护。
-- **JSX 语法直观**：HTML 与 JS 的融合语法，让我可以更灵活地编写 UI，同时也更贴近真实的前端开发场景。
-- **状态管理易入门**：通过 `useState`、`useEffect` 等 Hook，我可以轻松管理组件内部的状态与副作用逻辑。
-- **与后端交互**：配合 `fetch` 或 `axios`，可以方便地调用 API 接口，实现前后端联调。
+```text
+examsystem/
+├─ backend/          # Gin API、GORM 模型和 SQLite 数据库
+└─ client/           # React 前端
+```
+
+## 本地启动
+
+### 1. 后端
+
+AI 出题功能需要配置 API Key：
+
+```bash
+export DASHSCOPE_API_KEY="your-key"
+cd backend
+go run .
+```
+
+PowerShell：
+
+```powershell
+$env:DASHSCOPE_API_KEY="your-key"
+Set-Location backend
+go run .
+```
+
+后端默认监听 `http://localhost:8080`，SQLite 数据库文件位于 `backend/questions.db`。
+
+### 2. 前端
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+Vite 会把 `/api` 请求代理到本地 `8080` 端口。
+
+## API 概览
+
+题目接口统一位于 `/api/questions`：
+
+- 获取题目列表
+- 创建、更新和删除题目
+- 调用模型生成题目
+
+开发时可从 `backend/router/router.go` 查看当前路由定义。
